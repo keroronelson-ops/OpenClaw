@@ -1,0 +1,59 @@
+{
+  "inspections": {
+    "insp_mmaez3oq_41w1tr4v": {
+      "id": "insp_mmaez3oq_41w1tr4v",
+      "created_at": "2026-03-03T09:37:15.626Z",
+      "sender": {
+        "phone": "+85291769652"
+      },
+      "asset_type_hint": "pump",
+      "text": "Pump P-101 leakage and vibration. Installed 2018.",
+      "media": [
+        {
+          "mime": "image/jpeg",
+          "path": "/tmp/photo1.jpg"
+        }
+      ],
+      "raw_payload": {
+        "sender": {
+          "phone": "+85291769652"
+        },
+        "asset_type_hint": "pump",
+        "text": "Pump P-101 leakage and vibration. Installed 2018.",
+        "media": [
+          {
+            "mime": "image/jpeg",
+            "path": "/tmp/photo1.jpg"
+          }
+        ]
+      },
+      "last_score": {
+        "health_index": 40,
+        "rul_days_low": 218,
+        "rul_days_mid": 363,
+        "rul_days_high": 508,
+        "criticality": "medium",
+        "confidence": 0.8,
+        "factors": [
+          {
+            "type": "penalty",
+            "weight": 35,
+            "reason": "Leakage reported"
+          },
+          {
+            "type": "penalty",
+            "weight": 25,
+            "reason": "Abnormal vibration"
+          },
+          {
+            "type": "modifier",
+            "reason": "Age considered (8 years since 2018)"
+          }
+        ],
+        "model_version": "mvp-rulebased-0.1",
+        "advice": "Asset type: pump\nHealth Index (CNAIM-like): 40/100 (medium priority)\nResidual life (indicative): 218–508 days (mid 363 days)\nRecommended action: Inspect within 7 days. Plan corrective maintenance window and monitor condition trend.\nDetected cues: leakage, vibration",
+        "scored_at": "2026-03-03T09:37:15.712Z"
+      }
+    }
+  }
+}
