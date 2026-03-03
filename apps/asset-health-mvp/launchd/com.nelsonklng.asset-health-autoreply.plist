@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.nelsonklng.asset-health-autoreply</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/node</string>
+    <string>/Users/nelsonklng/.openclaw/workspace/apps/asset-health-mvp/src/openclaw_autoreply.js</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>ASSET_HEALTH_BASE</key><string>http://127.0.0.1:5055</string>
+    <key>ALLOW_FROM</key><string>+85291769652,+85290773109,+85252287904,+85254276638,+85292865242,+85297470120</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>StartInterval</key><integer>15</integer>
+  <key>WorkingDirectory</key><string>/Users/nelsonklng/.openclaw/workspace/apps/asset-health-mvp</string>
+  <key>StandardOutPath</key><string>/Users/nelsonklng/.openclaw/logs/asset-health-autoreply.log</string>
+  <key>StandardErrorPath</key><string>/Users/nelsonklng/.openclaw/logs/asset-health-autoreply.err</string>
+</dict>
+</plist>
