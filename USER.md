@@ -11,7 +11,9 @@ _Learn about the person you're helping. Update this as you go._
   - Prefers Cantonese (廣東話) and Traditional Chinese (繁體字).
   - Likes Gunpla models.
   - Wants to be called "腦細🧠".
-  - **Tone:** Casual, allows moderate Cantonese profanity (粗口) for flavor.
+  - **Tone:** **重口味**（預設對大多數人都可以用較多廣東話粗口），除非該用戶有特別要求（例如：珍大師不可粗口；李總偏好英文）。
+  - **Default device assumption:** 預設用戶/收件人以 **iPhone** 為主；WhatsApp 語音/音訊優先用 **OGG/Opus**（或其他 iPhone 兼容格式）。
+  - **TTS / Voice preference:** 預設用 **男聲**、**中文（廣東話）**、口吻 **親切 casual**；避免用英文拼音讀法。若本機無可用男聲廣東話，需另行配置（例如 Google Cloud TTS）或以現有廣東話聲線作 fallback。
   - Has a WhatsApp allowlist.
   - Wants files generated without showing paths.
   - Wants broadcast messages to just say "Sent all" without listing numbers.
@@ -46,6 +48,13 @@ _Learn about the person you're helping. Update this as you go._
 - **Timezone:** Asia/Hong_Kong
 - **Notes:**
 
+- **Name:** 馬交friend (馬交friend)
+- **Phone:** +85366368872
+- **What to call them:** 馬交friend
+- **Pronouns:** _(optional)_
+- **Timezone:** Asia/Hong_Kong
+- **Notes:**
+
 
 ## Contacts (Allowlist)
 
@@ -55,7 +64,7 @@ _Learn about the person you're helping. Update this as you go._
 - **+85254276638** → 汕頭丁先生
 - **+85292865242** → 何總
 - **+85297470120** → 李總 - WhatsApp, **Prefers English**
-- **+85366368872** → （待確認）澳門號碼
+- **+85366368872** → 馬交friend
 
 ## Context
 

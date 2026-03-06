@@ -1,0 +1,24 @@
+# OpenClaw workspace hygiene
+
+# Large / generated / local-only
+node_modules/
+**/node_modules/
+__pycache__/
+*.pyc
+
+# Local databases / outputs
+.db/
+db/
+out/
+outputs/
+reports/
+downloads/
+images/
+
+# Media artifacts
+*.aiff
+*.ogg
+*.m4a
+
+# OpenClaw state subdir if present
+.openclaw/
