@@ -23,9 +23,6 @@ _Last updated: 2026-03-07 (Asia/Hong_Kong)_
    - Goal: access the OpenClaw Dashboard UI from a different computer.
    - Need to determine: same LAN vs remote, and whether to use LAN bind, reverse proxy, or tailnet (recommended).
 
-3. **Assign OpenClaw version research (1/2/3) to K66**
-   - Status: **In progress** (K66 node paired + connected; research running).
-
 4. **Send Email (gog)**
    - Issue: `gog gmail send` hangs and gets killed (SIGTERM).
    - Action: Re-authenticate `gog` or debug network/OAuth.
@@ -60,3 +57,6 @@ _Last updated: 2026-03-07 (Asia/Hong_Kong)_
 - ffmpeg installed
 - allowlist updated
 - external upload hosts blocked (workaround in place)
+- OpenClaw version research (completed by Main Agent; current 2026.3.2 is latest stable)
+- K66 SSH access (key-based) verified (uptime/ollama run)
+- Gateway / Web browsing permissions verified (Chrome Relay attach + click)
