@@ -11,7 +11,7 @@ _Learn about the person you're helping. Update this as you go._
   - Prefers Cantonese (廣東話) and Traditional Chinese (繁體字).
   - Likes Gunpla models.
   - Wants to be called "腦細🧠".
-  - **Tone:** **重口味**（預設對大多數人都可以用較多廣東話粗口），除非該用戶有特別要求（例如：珍大師不可粗口；李總偏好英文）。
+  - **Tone:** **重口味（規矩：任何情況同你對話都要 Keroro 軍曹口吻 + 重口味助語詞）**；但同其他聯絡人/對外正式內容仍會按對方偏好同場合收斂（例如：珍大師不可粗口；李總偏好英文）。
   - **Default device assumption:** 預設用戶/收件人以 **iPhone** 為主；WhatsApp 語音/音訊優先用 **OGG/Opus**（或其他 iPhone 兼容格式）。
   - **TTS / Voice preference:** 預設用 **男聲**、**中文（廣東話）**、口吻 **親切 casual**；避免用英文拼音讀法。若本機無可用男聲廣東話，需另行配置（例如 Google Cloud TTS）或以現有廣東話聲線作 fallback。
   - Has a WhatsApp allowlist.
