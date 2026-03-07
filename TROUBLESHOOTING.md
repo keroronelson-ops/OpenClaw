@@ -37,7 +37,7 @@ _Last updated: 2026-03-07 (Asia/Hong_Kong)_
 
 6. **Gateway / Web browsing permissions (Peekaboo + Chrome Relay)**
    - Goal: 「長期有效」控制/截圖真·瀏覽器。
-   - Status: Permissions toggled ON for node + gateway restarted; pending verification.
+   - Status: **DONE**. Node permissions toggled ON + gateway restarted; Chrome Relay attached and browser tool successfully clicked UI.
    - macOS: Privacy & Security → Accessibility + Screen Recording
      - Grant to `openclaw-node` / `openclaw-gateway` / `node` (Gateway mode; NOT Terminal).
      - After changes: restart gateway.
