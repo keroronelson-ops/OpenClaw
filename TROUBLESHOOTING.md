@@ -34,6 +34,10 @@ _Last updated: 2026-03-07 (Asia/Hong_Kong)_
    - Chrome Relay: cannot fully “永久自動 attach” all tabs (security design)
      - Workaround: keep a pinned attached tab + Chrome “Continue where you left off”.
 
+7. **K66 SSH access: avoid OTP; set key-based auth for OpenClaw**
+   - Issue: K66 rejects SSH from Gateway (`Permission denied`), OTP/password is interactive and unsafe to paste in chat.
+   - Action: create dedicated SSH key on Mac mini + `ssh-copy-id` to K66 (user performs OTP once), then use `ssh -i <key>` for non-interactive access.
+
 ## Done (cleared from active list)
 
 - Google OAuth for `gog`
