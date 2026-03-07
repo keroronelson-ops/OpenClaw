@@ -51,3 +51,49 @@ openclaw message send --channel whatsapp --target +85291769652 \
 - True male Cantonese `say` voice may not be available; if needed, either:
   - configure a proper male Cantonese TTS (e.g. Google Cloud TTS), or
   - use pitch-shift as a fallback.
+
+## Web browsing / web access tools
+
+- `browser`：OpenClaw 內置瀏覽器控制（可開頁、點擊、輸入、截圖/快照）。
+  - 可用 profile：
+    - `profile="openclaw"`（隔離瀏覽器）
+    - `profile="chrome"`（接管你現有 Chrome tab；要你先喺個 tab 撳 Browser Relay「attach」）
+- `web_fetch`：直接抓取網頁 HTML 再抽取成文字/markdown（快，但對 Cloudflare/JS-heavy 網站常常會失敗）。
+- `web_search` / `ollama_web_search`：搜尋網頁（攞標題/摘要/連結），唔等於真係開到頁面。
+
+常見開唔到原因（例如馬會 HKJC）：Cloudflare/WAF、地區/年齡限制、需要 JS、需要登入／CAPTCHA。
+
+## Microsoft Word automation (macOS)
+
+### Open Word
+```bash
+open -a "Microsoft Word" || open -a "Word"
+```
+
+### Create a new document, type text, and save to Desktop (editable .docx)
+**Most reliable method:** AppleScript (doesn't depend on UI coordinates).
+
+```bash
+FILE="$HOME/Desktop/OpenClaw_Test.docx"
+TEXT=$'Hello Nelson!\n\nThis document was created automatically by OpenClaw.\n\nRegards,\nOpenClaw'
+
+/usr/bin/osascript <<OSA
+set outPath to POSIX file "${FILE}"
+set theText to "${TEXT}"
+
+tell application "Microsoft Word"
+	activate
+	set newDoc to make new document
+	set content of text object of newDoc to theText
+	save as newDoc file name outPath
+end tell
+OSA
+
+ls -la "$FILE"
+```
+
+### Permissions / Troubleshooting
+- If AppleScript prompts for permission, allow **Terminal/OpenClaw** to control **Microsoft Word**.
+- If using UI automation (Peekaboo) instead, ensure:
+  - Privacy & Security → **Screen Recording** = Granted
+  - Privacy & Security → **Accessibility** = Granted
