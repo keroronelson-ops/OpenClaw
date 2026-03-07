@@ -37,6 +37,7 @@ _Last updated: 2026-03-07 (Asia/Hong_Kong)_
 
 6. **Gateway / Web browsing permissions (Peekaboo + Chrome Relay)**
    - Goal: 「長期有效」控制/截圖真·瀏覽器。
+   - Status: Permissions toggled ON for node + gateway restarted; pending verification.
    - macOS: Privacy & Security → Accessibility + Screen Recording
      - Grant to `openclaw-node` / `openclaw-gateway` / `node` (Gateway mode; NOT Terminal).
      - After changes: restart gateway.
@@ -46,6 +47,10 @@ _Last updated: 2026-03-07 (Asia/Hong_Kong)_
 7. **K66 SSH access: avoid OTP; set key-based auth for OpenClaw**
    - Issue: K66 rejects SSH from Gateway (`Permission denied`), OTP/password is interactive and unsafe to paste in chat.
    - Action: create dedicated SSH key on Mac mini + `ssh-copy-id` to K66 (user performs OTP once), then use `ssh -i <key>` for non-interactive access.
+   - Status: **DONE**. Key generated, copied, verified. Remote command (`uptime`, `ollama`) works without OTP.
+
+8. **Test all gog functions (full suite) - DEPRIORITIZED**
+   - Dependent on gog stability (currently stuck on email).
 
 ## Done (cleared from active list)
 
