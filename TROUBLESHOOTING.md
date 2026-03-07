@@ -2,6 +2,15 @@
 
 _Last updated: 2026-03-07 (Asia/Hong_Kong)_
 
+## Workflow rules (must follow)
+
+- **Preflight (30 seconds)**：開波前先檢查「權限/登入/SSH key/工具是否齊全」，冇就先解決依賴，避免做到一半卡死。
+- **Definition of Done (DoD)**：每個任務都要寫明驗收標準（例如：成功 send test email、成功 ssh 入 K66 跑到指定 command、成功開頁 snapshot）。
+- **Verify immediately**：做完即刻驗證；驗證 fail → 直接標記 **Blocked** + 寫清楚「需要腦細做嘅一步」（例如 OAuth/OTP/手動批准權限）。
+- **Timeout + fail-fast**：所有外部 command / 工具 call 設 timeout；一 hang 立即停、記錄 symptom、轉下一步。
+- **Final status required**：每次收尾必須三選一：**Done / Blocked / Next step**，唔再含糊。
+- **Use a code/tech-specialist model when needed**：涉及 coding/除錯/系統問題時，優先改用（或加開）更擅長技術嘅模型協助（例如 GPT / Gemini / GLM 之類），避免本模型硬頂導致半完成。
+
 ## Pending / To-Do
 
 1. **Deep security check (host + OpenClaw)**
