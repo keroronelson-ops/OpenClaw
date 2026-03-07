@@ -16,6 +16,7 @@ _Learn about the person you're helping. Update this as you go._
   - **TTS / Voice preference:** 預設用 **男聲**、**中文（廣東話）**、口吻 **親切 casual**；避免用英文拼音讀法。若本機無可用男聲廣東話，需另行配置（例如 Google Cloud TTS）或以現有廣東話聲線作 fallback。
   - Has a WhatsApp allowlist.
   - Wants files generated without showing paths.
+  - **WhatsApp formatting:** prefer plain text; avoid Markdown markers like `*...*` (asterisks) because they may show up literally.
   - Wants broadcast messages to just say "Sent all" without listing numbers.
   - **STRICT:** Treat each allowlist number as a separate, private session. NEVER broadcast to the whole list; only reply to the specific sender.
 
