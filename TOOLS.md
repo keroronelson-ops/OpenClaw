@@ -60,6 +60,7 @@ openclaw message send --channel whatsapp --target +85291769652 \
     - `profile="chrome"`（接管你現有 Chrome tab；要你先喺個 tab 撳 Browser Relay「attach」）
 - `web_fetch`：直接抓取網頁 HTML 再抽取成文字/markdown（快，但對 Cloudflare/JS-heavy 網站常常會失敗）。
 - `web_search` / `ollama_web_search`：搜尋網頁（攞標題/摘要/連結），唔等於真係開到頁面。
+- Peekaboo（UI automation）：可以操作/截圖你部 Mac 上面真·Chrome/Safari 嘅畫面，間接「瀏覽」網站；但遇到 CAPTCHA/登入/Cloudflare 一樣可能卡住，而且要有 Screen Recording/Accessibility 權限。
 
 常見開唔到原因（例如馬會 HKJC）：Cloudflare/WAF、地區/年齡限制、需要 JS、需要登入／CAPTCHA。
 
