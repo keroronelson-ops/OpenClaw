@@ -1,100 +1,85 @@
+# TOOLS.md - Local Notes
 
-## File Sending (WhatsApp / Local)
+Skills define _how_ tools work. This file is for _your_ specifics — the stuff that's unique to your setup.
 
-**Problem:**
-- `message` tool does not natively support `file_path` for local uploads (only URLs).
-- External file hosts (catbox, 0x0.st) are blocked by the network/ISP.
+## What Goes Here
 
-**Solution:**
-Use the **OpenClaw CLI** via `exec` to send local files. The CLI bypasses the tool's URL requirement.
+Things like:
 
-**Command:**
-```bash
-openclaw message send --channel whatsapp --target <E.164_NUMBER> --message "<CAPTION>" --media <LOCAL_PATH>
+- Camera names and locations
+- SSH hosts and aliases
+- Preferred voices for TTS
+- Speaker/room names
+- Device nicknames
+- Anything environment-specific
+
+## Examples
+
+```markdown
+### Cameras
+
+- living-room → Main area, 180° wide angle
+- front-door → Entrance, motion-triggered
+
+### SSH
+
+- home-server → 192.168.1.100, user: admin
+
+### TTS
+
+- Preferred voice: "Nova" (warm, slightly British)
+- Default speaker: Kitchen HomePod
 ```
 
-**Critical Requirement:**
-- The `<LOCAL_PATH>` **MUST** be inside the OpenClaw Workspace (`/Users/nelsonklng/.openclaw/workspace/`) or allowed state directories.
-- Move files to workspace *before* sending.
+## Why Separate?
 
-**Example:**
-```bash
-mv /tmp/report.pdf /Users/nelsonklng/.openclaw/workspace/report.pdf
-openclaw message send --channel whatsapp --target +85291769652 --message "Here is the report" --media /Users/nelsonklng/.openclaw/workspace/report.pdf
-```
+Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
 
-## WhatsApp Voice Note (iPhone default) — Cantonese, friendly, no profanity
+---
 
-**Known-good pipeline (works on iPhone WhatsApp):**
-1) Generate Cantonese audio locally with macOS `say`.
-2) Convert to **OGG/Opus** with `ffmpeg`.
-3) Send via OpenClaw CLI using `openclaw message send --media`.
+Add whatever helps you do your job. This is your cheat sheet.
 
-```bash
-# 1) TTS (Cantonese)
-say -v Sinji "腦細你好呀！今日辛苦晒。食咗飯未？有咩要我幫手，隨時同我講啦。" \
-  -o ~/.openclaw/workspace/greeting.aiff
 
-# 2) Convert to OGG/Opus (WhatsApp-friendly)
-ffmpeg -y -i ~/.openclaw/workspace/greeting.aiff \
-  -c:a libopus -b:a 16k -vbr on \
-  ~/.openclaw/workspace/greeting.ogg
+<!-- Self-Improve: 降低 Tool Call 重試率 -->
+## Tool Call Best Practices (降低重試率)
 
-# 3) Send (local media must be under an allowed dir, e.g. ~/.openclaw/workspace)
-openclaw message send --channel whatsapp --target +85291769652 \
-  --message "廣東話問候語音（輕鬆、無粗口）" \
-  --media ~/.openclaw/workspace/greeting.ogg
-```
+### 常用工具注意事項
+- **exec:** Command 要啱啱好，避免多餘既 whitespace 或 special characters
+- **read:** Path 要用 absolute 或正確既 relative path
+- **message:** WhatsApp message 要用 plaintext，避免 markdown symbols
+- **browser:** 用 ref 而非 position，consistent targeting
 
-**Notes:**
-- Avoid English pinyin speech; it sounds unnatural.
-- True male Cantonese `say` voice may not be available; if needed, either:
-  - configure a proper male Cantonese TTS (e.g. Google Cloud TTS), or
-  - use pitch-shift as a fallback.
+### Error Handling
+- Tool fail 左？先睇 error message 搞清楚原因
+- 避免重複犯同樣既 mistake
+- 有疑問先用 read 睇下文先
 
-## Web browsing / web access tools
+### Tool Call Pattern (降低重試率)
+- **先用 read/探索**：未知既野唔好亂 call，先 read 相關 file/directory structure
+- **一次過準備所需資訊**：需要的參數预先准备好，先 call 工具
+- **避免連續 retry**：fail 一次就停，同一樣既 command 唔好重複 call 超過 2 次
+- **睇清楚 error 再行動**：error message 入面已經講明原因，唔好假設
+- **Path 格式**：
+  - Absolute path 最穩陣：`~/.openclaw/xxx` 或 `/Users/xxx`
+  - 相對 path 要 bases on workspace：`~/.openclaw/workspace/xxx`
+  - **重要**：用 tilde (`~`) 開始既 path 喺 exec 中唔 work，要用 `$HOME` 或 absolute path
+- **Command 格式**：
+  - exec command 避免 special characters (`|`, `&&`, `$` 等)
+  - 用 simple command chain
+  - 有疑問用 `which`/`type` check command 是否存在
+  - **避免 JSON inline**：exec 唔好直接 output JSON，用 `jq` 或寫去 temp file
+- **JSON/Config 格式**：
+  - 改 config 前必定 backup (`cp file file_$(date +%d%m%Y_%H%M)`)
+  - 用 `grep` 搵 specific key/value 替代成個 file read
+  - **JSON validation**：edit 前用 `jq` validate 個 format 啱唔啱
 
-- `browser`：OpenClaw 內置瀏覽器控制（可開頁、點擊、輸入、截圖/快照）。
-  - 可用 profile：
-    - `profile="openclaw"`（隔離瀏覽器）
-    - `profile="chrome"`（接管你現有 Chrome tab；要你先喺個 tab 撳 Browser Relay「attach」）
-- `web_fetch`：直接抓取網頁 HTML 再抽取成文字/markdown（快，但對 Cloudflare/JS-heavy 網站常常會失敗）。
-- `web_search` / `ollama_web_search`：搜尋網頁（攞標題/摘要/連結），唔等於真係開到頁面。
-- Peekaboo（UI automation）：可以操作/截圖你部 Mac 上面真·Chrome/Safari 嘅畫面，間接「瀏覽」網站；但遇到 CAPTCHA/登入/Cloudflare 一樣可能卡住，而且要有 Screen Recording/Accessibility 權限。
+### Input Validation (新增)
+- **檢查參數**：call tool 前 verify 所有 required params 存在
+- **Type check**：確保 string/number/boolean 類型啱
+- **Boundary check**：number ranges, array limits (e.g. max 10 PDFs)
+- **File existence**：read/edit 前檢查 file 存在 (`test -f`)
 
-常見開唔到原因（例如馬會 HKJC）：Cloudflare/WAF、地區/年齡限制、需要 JS、需要登入／CAPTCHA。
-
-## Microsoft Word automation (macOS)
-
-### Open Word
-```bash
-open -a "Microsoft Word" || open -a "Word"
-```
-
-### Create a new document, type text, and save to Desktop (editable .docx)
-**Most reliable method:** AppleScript (doesn't depend on UI coordinates).
-
-```bash
-FILE="$HOME/Desktop/OpenClaw_Test.docx"
-TEXT=$'Hello Nelson!\n\nThis document was created automatically by OpenClaw.\n\nRegards,\nOpenClaw'
-
-/usr/bin/osascript <<OSA
-set outPath to POSIX file "${FILE}"
-set theText to "${TEXT}"
-
-tell application "Microsoft Word"
-	activate
-	set newDoc to make new document
-	set content of text object of newDoc to theText
-	save as newDoc file name outPath
-end tell
-OSA
-
-ls -la "$FILE"
-```
-
-### Permissions / Troubleshooting
-- If AppleScript prompts for permission, allow **Terminal/OpenClaw** to control **Microsoft Word**.
-- If using UI automation (Peekaboo) instead, ensure:
-  - Privacy & Security → **Screen Recording** = Granted
-  - Privacy & Security → **Accessibility** = Granted
+### Error Recovery Pattern
+1. **First fail** → 讀 error message，分類錯誤 (path/format/permission/network)
+2. **Second fail** → 停低，用 read 探索環境，唔好假設
+3. **Third fail** → 問用戶或 spawn sub-agent 做 diagnosis
